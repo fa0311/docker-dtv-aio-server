@@ -16,7 +16,7 @@ curl -X POST http://file-transfer-server:8080/transfer \
   -H "Content-Type: application/json" \
   -d "{\"source\":\"TV-Record/${FileName}.ts.program.txt\",\"target\":\"TV-Record/${FileName}.ts.program.txt\"}"
 
-AmatsukazeAddTask -ip "192.168.70.2" -p 32768 -s "nvenc" -f "/record/TV-Record/${FileName}.ts" -o "/record/TV-Encode"
+AmatsukazeAddTask -ip "192.168.70.1" -p 32768 -s "nvenc" -f "/record/TV-Record/${FileName}.ts" -o "/record/TV-Encode"
 
 rm -f "/record/TV-Record/${FileName}.ts"
 rm -f "/record/TV-Record/${FileName}.ts.err"

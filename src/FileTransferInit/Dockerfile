@@ -3,12 +3,11 @@ FROM alpine:3.20 AS fetch
 
 RUN apk add --no-cache ca-certificates curl jq xz tar
 
-ENV UBUNTU_VERSION=24.04
 WORKDIR /work
 
 RUN curl -fsSL https://api.github.com/repos/rigaya/Amatsukaze/releases/latest \
     | jq -r '.assets[].browser_download_url' \
-    | grep "Ubuntu${UBUNTU_VERSION}.*tar.xz" \
+    | grep 'AmatsukazeAddTask_linux_.*_x64\.tar\.xz$' \
     | head -n1 > url.txt
 
 RUN set -eux; \
@@ -30,7 +29,7 @@ RUN apt-get update \
     tzdata \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=fetch /out/exe_files/AmatsukazeAddTask /usr/local/bin/AmatsukazeAddTask
+COPY --from=fetch /out/AmatsukazeAddTask /usr/local/bin/AmatsukazeAddTask
 RUN chmod +x /usr/local/bin/AmatsukazeAddTask
 
 WORKDIR /app

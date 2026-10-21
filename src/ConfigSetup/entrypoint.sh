@@ -3,21 +3,21 @@ set -euo pipefail
 
 FLAG_FILE="./config/.done"
 
-if [ -f "$FLAG_FILE" ]; then
-  echo "[ConfigSetup] Already done. Skipping."
-  exit 0
-fi
-
 # EDCB設定ファイルの準備
-
+rm -rf ./config/Scanned/EDCB
 mkdir -p ./config/Scanned/EDCB
-rm -rf ./config/EDCB/*
 
 cp "./config/Scanned/EDCB-Wine/BonDriver_mirakc_S(BonDriver_mirakc).ChSet4.txt" "./config/Scanned/EDCB/BonDriver_LinuxMirakc_S(LinuxMirakc).ChSet4.txt"
 cp "./config/Scanned/EDCB-Wine/BonDriver_mirakc_T(BonDriver_mirakc).ChSet4.txt" "./config/Scanned/EDCB/BonDriver_LinuxMirakc_T(LinuxMirakc).ChSet4.txt"
 cp "./config/Scanned/EDCB-Wine/BonDriver_mirakc(BonDriver_mirakc).ChSet4.txt" "./config/Scanned/EDCB/BonDriver_LinuxMirakc(LinuxMirakc).ChSet4.txt"
 cp "./config/Scanned/EDCB-Wine/ChSet5.txt" "./config/Scanned/EDCB/ChSet5.txt"
 
+if [ -f "$FLAG_FILE" ]; then
+  echo "[ConfigSetup] Already done. Skipping."
+  exit 0
+fi
+
+# EDCB設定ファイルの準備
 mkdir -p ./config/EDCB
 rm -rf ./config/EDCB/*
 mkdir -p ./config/EDCB/bat

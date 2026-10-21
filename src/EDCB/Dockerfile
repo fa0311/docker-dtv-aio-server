@@ -50,12 +50,11 @@ FROM alpine:3.20 AS fetch
 
 RUN apk add --no-cache ca-certificates curl jq xz tar
 
-ENV UBUNTU_VERSION=24.04
 WORKDIR /work
 
 RUN curl -fsSL https://api.github.com/repos/rigaya/Amatsukaze/releases/latest \
     | jq -r '.assets[].browser_download_url' \
-    | grep "Ubuntu${UBUNTU_VERSION}.*tar.xz" \
+    | grep 'AmatsukazeAddTask_linux_.*_x64\.tar\.xz$' \
     | head -n1 > url.txt
 
 RUN set -eux; \
@@ -90,7 +89,7 @@ RUN mkdir -p /var/local/edcb && \
 
 
 # AmatsukazeAddTaskを取得ステージからコピー
-COPY --from=fetch /out/exe_files/AmatsukazeAddTask /usr/local/bin/
+COPY --from=fetch /out/AmatsukazeAddTask /usr/local/bin/
 
 # 作業ディレクトリを設定
 WORKDIR /var/local/edcb

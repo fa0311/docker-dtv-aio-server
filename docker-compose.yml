@@ -157,7 +157,7 @@ services:
     image: ghcr.io/fa0311/file-transfer-system/file-transfer-server:latest
     container_name: file-transfer-server
     environment:
-      - PEER_SERVER_ADDR=192.168.70.2:50051
+      - PEER_SERVER_ADDR=192.168.70.1:50051
       - ROOT_DIR=/file-transfer-data
     volumes:
       - tv-record-data:/file-transfer-data/TV-Record
@@ -226,6 +226,21 @@ services:
       - /dev/kmsg
     privileged: true
     restart: unless-stopped
+
+  smartctl-exporter:
+    image: quay.io/prometheuscommunity/smartctl-exporter:latest
+    container_name: smartctl-exporter
+    user: root
+    ports:
+      - "9633:9633"
+    privileged: true
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, wget, -qO-, "http://localhost:9633/metrics"]
+      interval: 1m
+      timeout: 5s
+      retries: 3
+      start_period: 20s
 
   mirakurun-exporter:
     image: ghcr.io/coord-e/mirakurun-exporter:latest
