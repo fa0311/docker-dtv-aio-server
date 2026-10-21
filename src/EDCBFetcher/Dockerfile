@@ -1,28 +1,19 @@
-FROM ubuntu:22.04
+FROM ubuntu:26.04
 
 # タイムゾーンの設定（対話を避けるため）
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Asia/Tokyo
 
-# 基本パッケージとPython 3.11のインストール
+# 基本パッケージとPythonのインストール
 RUN apt-get update && \
     apt-get install -y \
-    software-properties-common \
-    wget \
-    curl \
     ca-certificates \
-    && add-apt-repository ppa:deadsnakes/ppa \
-    && apt-get update \
-    && apt-get install -y \
-    python3.11 \
-    python3.11-dev \
-    python3.11-venv \
-    python3-pip \
-    && update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 \
+    python3 \
+    python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
-
-RUN python3 -m pip install --upgrade pip setuptools wheel
+RUN python3 -m venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH
 
 # 作業ディレクトリの設定
 WORKDIR /app/EDCBFetcher
@@ -35,7 +26,7 @@ COPY EDCBFetcher/edcb_fetcher ./edcb_fetcher
 COPY EDCBFetcher/README.md ./
 
 # インストール
-RUN python3 -m pip install ./
+RUN pip install ./
 
 WORKDIR /app
 

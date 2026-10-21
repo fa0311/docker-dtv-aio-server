@@ -1,5 +1,5 @@
 # ビルドステージ
-FROM debian:bookworm-slim AS builder
+FROM debian:trixie-slim AS builder
 
 # ビルド時の依存パッケージをインストール
 RUN apt-get update && \
@@ -46,7 +46,7 @@ COPY ./BonDriver_LinuxMirakc.so.example.ini /usr/local/lib/edcb/BonDriver_LinuxM
 COPY ./BonDriver_LinuxMirakc.so.example.ini /usr/local/lib/edcb/BonDriver_LinuxMirakc_S.so.ini
 
 # AmatsukazeAddTaskを取得ステージ
-FROM alpine:3.20 AS fetch
+FROM alpine:3.24 AS fetch
 
 RUN apk add --no-cache ca-certificates curl jq xz tar
 
@@ -66,7 +66,7 @@ RUN mkdir -p /out \
     && xz -dc amatsukaze.tar.xz | tar -x -C /out
 
 # ランタイムステージ
-FROM ubuntu:24.04 AS runtime
+FROM ubuntu:26.04 AS runtime
 
 # ランタイム依存パッケージのみインストール
 RUN apt-get update && \

@@ -1,5 +1,5 @@
 # AmatsukazeAddTaskを取得ステージ
-FROM alpine:3.20 AS fetch
+FROM alpine:3.24 AS fetch
 
 RUN apk add --no-cache ca-certificates curl jq xz tar
 
@@ -19,13 +19,13 @@ RUN mkdir -p /out \
     && xz -dc amatsukaze.tar.xz | tar -x -C /out
 
 
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
-    libicu74 \
+    libicu78 \
     tzdata \
     && rm -rf /var/lib/apt/lists/*
 

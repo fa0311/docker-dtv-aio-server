@@ -1,5 +1,5 @@
 ARG ARCH=
-FROM ${ARCH}node:22.14.0-bookworm AS build
+FROM ${ARCH}node:24.22.1-bookworm AS build
 WORKDIR /app
 ENV DOCKER=YES NODE_ENV=production
 ADD ./Mirakurun .
@@ -10,7 +10,7 @@ RUN apt-get update && \
     npm run build && \
     npm ci --omit=dev
 
-FROM ${ARCH}node:22.14.0-bookworm-slim
+FROM ${ARCH}node:24.22.1-bookworm-slim
 WORKDIR /app
 RUN apt-get update && \
     apt-get upgrade -y && \
@@ -32,14 +32,11 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 COPY --from=build /app /app
 
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN curl -LO https://github.com/kazuki0824/recisdb-rs/releases/download/1.2.3/recisdb_1.2.3-1_amd64.deb
-RUN apt install ./recisdb_1.2.3-1_amd64.deb
-RUN rm ./recisdb_1.2.3-1_amd64.deb
+RUN curl -fsSLO https://github.com/kazuki0824/recisdb-rs/releases/download/1.3.0/recisdb_1.3.0-1_amd64.deb && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends ./recisdb_1.3.0-1_amd64.deb && \
+    rm ./recisdb_1.3.0-1_amd64.deb && \
+    rm -rf /var/lib/apt/lists/*
 
 CMD ["./docker/container-init.sh"]
 EXPOSE 40772 9229

@@ -1,35 +1,29 @@
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 # タイムゾーンの設定（対話を避けるため）
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Asia/Tokyo
 
-# 基本パッケージとPython 3.11のインストール
+# 基本パッケージとPythonのインストール
 RUN apt-get update && \
     apt-get install -y \
-    software-properties-common \
     wget \
     curl \
     ca-certificates \
-    && add-apt-repository ppa:deadsnakes/ppa \
-    && apt-get update \
-    && apt-get install -y \
-    python3.11 \
-    python3.11-dev \
-    python3.11-venv \
-    python3-pip \
-    && update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 \
+    python3 \
+    python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
-# pipとpoetryのインストール
-RUN python3 -m pip install --upgrade pip setuptools wheel && \
-    python3 -m pip install poetry==1.8.0
+# 仮想環境とpoetryのインストール
+RUN python3 -m venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH
+RUN pip install poetry==2.5.1
 
 # recisdbのインストール（x86_64版）
-RUN wget https://github.com/kazuki0824/recisdb-rs/releases/download/1.2.3/recisdb_1.2.3-1_amd64.deb && \
+RUN wget https://github.com/kazuki0824/recisdb-rs/releases/download/1.3.0/recisdb_1.3.0-1_amd64.deb && \
     apt-get update && \
-    apt-get install -y ./recisdb_1.2.3-1_amd64.deb && \
-    rm recisdb_1.2.3-1_amd64.deb && \
+    apt-get install -y ./recisdb_1.3.0-1_amd64.deb && \
+    rm recisdb_1.3.0-1_amd64.deb && \
     rm -rf /var/lib/apt/lists/*
 
 # 作業ディレクトリの設定
@@ -60,4 +54,3 @@ RUN mkdir -p /app/Scanned
 
 # デフォルトコマンド
 ENTRYPOINT ["python3", "-m", "isdb_scanner"]
-
