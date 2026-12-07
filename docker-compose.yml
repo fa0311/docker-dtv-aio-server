@@ -185,7 +185,7 @@ services:
 
   # ==================== ↓↓↓↓↓ ここからユーザー設定 ↓↓↓↓↓ ====================
   portainer:
-    image: portainer/portainer-ce:lts
+    image: portainer/portainer-ce:2.45.4
     container_name: portainer
     ports:
       - "9000:9000"
@@ -195,7 +195,7 @@ services:
     restart: unless-stopped
 
   node-exporter:
-    image: quay.io/prometheus/node-exporter:latest
+    image: quay.io/prometheus/node-exporter:v1.13.1
     container_name: node-exporter
     command:
       - --path.rootfs=/host
@@ -213,7 +213,7 @@ services:
       start_period: 20s
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:latest
+    image: ghcr.io/google/cadvisor:0.61.1
     container_name: cadvisor
     ports:
       - "8080:8080"
@@ -229,7 +229,7 @@ services:
     restart: unless-stopped
 
   smartctl-exporter:
-    image: quay.io/prometheuscommunity/smartctl-exporter:latest
+    image: quay.io/prometheuscommunity/smartctl-exporter:v0.15.0
     container_name: smartctl-exporter
     user: root
     ports:
@@ -244,7 +244,7 @@ services:
       start_period: 20s
 
   mirakurun-exporter:
-    image: ghcr.io/coord-e/mirakurun-exporter:latest
+    image: ghcr.io/coord-e/mirakurun-exporter:0.2.4
     container_name: mirakurun-exporter
     command:
       - --exporter.mirakurun-url=http://mirakurun:40772/

@@ -46,7 +46,7 @@ COPY ./BonDriver_LinuxMirakc.so.example.ini /usr/local/lib/edcb/BonDriver_LinuxM
 COPY ./BonDriver_LinuxMirakc.so.example.ini /usr/local/lib/edcb/BonDriver_LinuxMirakc_S.so.ini
 
 # AmatsukazeAddTaskを取得ステージ
-FROM alpine:3.24 AS fetch
+FROM alpine:3.25 AS fetch
 
 RUN apk add --no-cache ca-certificates curl jq xz tar
 
@@ -72,6 +72,7 @@ FROM ubuntu:26.04 AS runtime
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
     liblua5.2-0 \
+    libicu78 \
     lua-zlib \
     ffmpeg \
     ca-certificates \

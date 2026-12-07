@@ -1,5 +1,5 @@
 # AmatsukazeAddTaskを取得ステージ
-FROM alpine:3.24 AS fetch
+FROM alpine:3.25 AS fetch
 
 RUN apk add --no-cache ca-certificates curl jq xz tar
 

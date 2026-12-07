@@ -16,13 +16,13 @@ RUN apt-get update && \
 # 仮想環境とpoetryのインストール
 RUN python3 -m venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH
-RUN pip install poetry==2.5.1
+RUN pip install poetry==2.5.2
 
 # recisdbのインストール（x86_64版）
-RUN wget https://github.com/kazuki0824/recisdb-rs/releases/download/1.3.0/recisdb_1.3.0-1_amd64.deb && \
+RUN wget https://github.com/kazuki0824/recisdb-rs/releases/download/1.3.2/recisdb_1.3.2-1_amd64.deb && \
     apt-get update && \
-    apt-get install -y ./recisdb_1.3.0-1_amd64.deb && \
-    rm recisdb_1.3.0-1_amd64.deb && \
+    apt-get install -y ./recisdb_1.3.2-1_amd64.deb && \
+    rm recisdb_1.3.2-1_amd64.deb && \
     rm -rf /var/lib/apt/lists/*
 
 # 作業ディレクトリの設定
