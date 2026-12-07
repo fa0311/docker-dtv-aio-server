@@ -74,6 +74,7 @@ services:
       - mirakurun-socket:/var/run/mirakurun
     environment:
       TZ: Asia/Tokyo
+      DISABLE_PCSCD: "1"
     depends_on:
       isdb-scanner:
         condition: service_completed_successfully
@@ -157,7 +158,7 @@ services:
     image: ghcr.io/fa0311/file-transfer-system/file-transfer-server:latest
     container_name: file-transfer-server
     environment:
-      - PEER_SERVER_ADDR=192.168.70.1:50051
+      - PEER_SERVER_ADDR=192.168.1.1:50051
       - ROOT_DIR=/file-transfer-data
     volumes:
       - tv-record-data:/file-transfer-data/TV-Record

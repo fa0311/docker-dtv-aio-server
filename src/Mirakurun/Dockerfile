@@ -33,9 +33,10 @@ RUN apt-get update && \
 COPY --from=build /app /app
 
 RUN curl -fsSLO https://github.com/kazuki0824/recisdb-rs/releases/download/1.3.0/recisdb_1.3.0-1_amd64.deb && \
+    curl -fsSL -o libcobaltcas.deb https://raw.githubusercontent.com/CobaltCas/CobaltCas/master/dist/libcobaltcas_1.0.0_amd64.deb && \
     apt-get update && \
-    apt-get install -y --no-install-recommends ./recisdb_1.3.0-1_amd64.deb && \
-    rm ./recisdb_1.3.0-1_amd64.deb && \
+    apt-get install -y --no-install-recommends ./recisdb_1.3.0-1_amd64.deb ./libcobaltcas.deb && \
+    rm ./recisdb_1.3.0-1_amd64.deb ./libcobaltcas.deb && \
     rm -rf /var/lib/apt/lists/*
 
 CMD ["./docker/container-init.sh"]
