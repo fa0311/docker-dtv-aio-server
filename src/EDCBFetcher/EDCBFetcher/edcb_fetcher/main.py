@@ -37,9 +37,9 @@ class EPGClient:
     
     def check_epg_ready(self):
         try:
-            url = f"{self.base_url}/EMWUI/epgweek.html"
+            url = f"{self.base_url}/api/EnumService"
             r = self.session.get(url, timeout=2)
-            return r.status_code == 200
+            return r.status_code == 200 and "<serviceinfo>" in r.text
         except requests.RequestException:
             return False
 
