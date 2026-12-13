@@ -78,6 +78,13 @@ PYDTCPIP_PRIVATE_KEY=<秘密鍵の hex>
 3. `docker compose up -d --build`
 
 起動時に `wa7600-scan` が STB のチャンネルを `channels.yml` に足し、`wa7600` が復号した TS を配信します。Mirakurun はそれをチューナーコマンド経由で受け取ります。
+
+制限があります。
+
+- STB は同時 1 セッションです。切断後しばらく次の配信を受け付けないため、`WA7600_COOLDOWN`（既定 20 秒）で間隔を空けています
+- Mirakurun のサービススキャンのタイムアウトは 20 秒では足りないので、フォーク側で 90 秒に延ばしています
+- ストリームに EIT が含まれないため、EPG（番組表）は空です。視聴とチャンネル指定の受信はできます
+
 詳細は [wa7600-dtcp](https://github.com/fa0311/wa7600-dtcp) を参照してください。
 
 #### NVidia GPU を使用する場合
