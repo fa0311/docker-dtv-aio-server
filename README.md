@@ -84,6 +84,8 @@ KonomiTV (EDCB バックエンド) に BS / CATV のチャンネルを出すた�
 
 STB は番組表を配信しないので、`wa7600-epg` が J:COM の番組表サイトから BS / CATV の 8 日分を 6 時間おきに取り、EDCB の `EpgData` に書いて読み直させます。
 
+映らないチャンネルは Mirakurun がスキャンを繰り返すので、`config/WA7600/excluded-channels.yml` に HCHANNEL の ID のリストを書くと外せます。
+
 制限があります。
 
 - STB は 2 本まで同時に張れますが、繰り返すと不安定です。既定は 1 本 (`WA7600_TUNERS`) です。切断後しばらく次の配信を受け付けないため、`WA7600_COOLDOWN`（既定 20 秒）で間隔を空けています

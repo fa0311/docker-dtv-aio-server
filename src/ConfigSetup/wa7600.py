@@ -9,8 +9,14 @@ yaml = YAML()
 channels = yaml.load(source / 'channels.yml') or []
 tuners = yaml.load(source / 'tuners.yml') or []
 
+# 映らないチャンネルは Mirakurun がスキャンを繰り返すので、利用者が挙げたものを外す
+excluded_path = Path('./config/WA7600/excluded-channels.yml')
+excluded = set(yaml.load(excluded_path) or []) if excluded_path.is_file() else set()
+
 # 地上波/衛星チューナーと取り合わないよう、WA-7600 のチャンネルは SKY として分ける
 for channel in yaml.load(Path('./config/Scanned/WA7600/channels.yml')) or []:
+    if channel['channel'] in excluded:
+        continue
     channel['type'] = 'SKY'
     channels.append(channel)
 tuners.append({
@@ -40,7 +46,7 @@ if services_path.is_file():
         (edcb / 'ChSet5.txt').open('a', encoding='utf-8') as chset5,
     ):
         for service in yaml.load(services_path) or []:
-            if service['type'] == 'GR':
+            if service['type'] == 'GR' or service['channel'] in excluded:
                 continue
             name = service['name']
             ids = (service['network_id'], service['transport_stream_id'], service['service_id'])
