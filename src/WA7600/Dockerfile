@@ -1,8 +1,14 @@
+FROM python:3.13 AS build
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /bin/uv
+
+WORKDIR /app
+COPY wa7600-dtcp .
+RUN uv sync --locked --no-dev --no-editable
+
 FROM python:3.13-slim
 
 WORKDIR /app
-RUN pip install --no-cache-dir pydtcpip
+COPY --from=build /app/.venv /app/.venv
+ENV PATH=/app/.venv/bin:$PATH
 
-COPY wa7600-dtcp/wa7600.py /app/wa7600.py
-
-CMD ["python", "/app/wa7600.py", "serve"]
+CMD ["wa7600-dtcp", "serve"]

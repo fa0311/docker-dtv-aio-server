@@ -38,6 +38,7 @@ services:
     environment:
       - WA7600_HOST=${WA7600_HOST:-192.168.0.96}
       - WA7600_COOLDOWN=${WA7600_COOLDOWN:-20}
+      - WA7600_CREDENTIALS=/app/credentials.env
     volumes:
       - ./config/WA7600/credentials.env:/app/credentials.env:ro
     restart: unless-stopped
@@ -53,7 +54,7 @@ services:
     build:
       context: ./src/WA7600
     network_mode: host
-    command: [sh, -c, "python /app/wa7600.py channels > /out/channels.yml || true"]
+    command: [sh, -c, "wa7600-dtcp channels > /out/channels.yml || true"]
     environment:
       - WA7600_HOST=${WA7600_HOST:-192.168.0.96}
     volumes:
@@ -66,6 +67,7 @@ services:
       context: ./src
     volumes:
       - ./config:/app/config
+      - ./src/ConfigSetup/wa7600.py:/app/wa7600.py:ro
     depends_on:
       isdb-scanner:
         condition: service_completed_successfully
@@ -101,8 +103,8 @@ services:
     expose:
       - 9229
     volumes:
-      - ./config/Scanned/Mirakurun/channels.yml:/app-config/channels.yml:ro
-      - ./config/Scanned/Mirakurun/tuners.yml:/app-config/tuners.yml:ro
+      - ./config/Scanned/MirakurunMerged/channels.yml:/app-config/channels.yml:ro
+      - ./config/Scanned/MirakurunMerged/tuners.yml:/app-config/tuners.yml:ro
       - ./config/Mirakurun/server.yml:/app-config/server.yml
       - ./src/Mirakurun/healthcheck.sh:/app/healthcheck.sh:ro
       - mirakurun-data:/app-data
@@ -116,7 +118,7 @@ services:
       config-setup:
         condition: service_completed_successfully
       wa7600:
-        condition: service_healthy
+        condition: service_started
     restart: unless-stopped
     healthcheck:
       test: [CMD, /bin/bash, healthcheck.sh]

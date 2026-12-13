@@ -78,6 +78,7 @@ PYDTCPIP_PRIVATE_KEY=<秘密鍵の hex>
 3. `docker compose up -d --build`
 
 起動時に `wa7600-scan` が STB のチャンネルを `channels.yml` に足し、`wa7600` が復号した TS を配信します。Mirakurun はそれをチューナーコマンド経由で受け取ります。
+地上波/衛星チューナーと取り合わないよう、STB のチャンネルは Mirakurun 上では種別 `SKY` として登録されます。
 
 制限があります。
 

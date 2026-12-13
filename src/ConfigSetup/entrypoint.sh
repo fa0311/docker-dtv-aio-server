@@ -12,6 +12,11 @@ cp "./config/Scanned/EDCB-Wine/BonDriver_mirakc_T(BonDriver_mirakc).ChSet4.txt" 
 cp "./config/Scanned/EDCB-Wine/BonDriver_mirakc(BonDriver_mirakc).ChSet4.txt" "./config/Scanned/EDCB/BonDriver_LinuxMirakc(LinuxMirakc).ChSet4.txt"
 cp "./config/Scanned/EDCB-Wine/ChSet5.txt" "./config/Scanned/EDCB/ChSet5.txt"
 
+# Mirakurun のチャンネルとチューナーに WA-7600 を足す
+rm -rf ./config/Scanned/MirakurunMerged
+mkdir -p ./config/Scanned/MirakurunMerged
+python3 wa7600.py
+
 if [ -f "$FLAG_FILE" ]; then
   echo "[ConfigSetup] Already done. Skipping."
   exit 0
@@ -57,34 +62,6 @@ cp -r ./Amatsukaze/docker/JL/* ./config/Amatsukaze/JL
 mkdir -p ./config/Mirakurun
 rm -rf ./config/Mirakurun/*
 cp -r ./ConfigSetup/Mirakurun/server.yml ./config/Mirakurun/server.yml
-
-# WA-7600 のチャンネルとチューナーを Mirakurun の設定に足す
-python3 - <<'PY'
-from pathlib import Path
-from ruamel.yaml import YAML
-
-extra = Path('./config/Scanned/WA7600/channels.yml')
-tuners_path = Path('./config/Scanned/Mirakurun/tuners.yml')
-channels_path = Path('./config/Scanned/Mirakurun/channels.yml')
-if not extra.is_file():
-    raise SystemExit
-
-yaml = YAML()
-channels = yaml.load(channels_path) or []
-channels.extend(yaml.load(extra) or [])
-with channels_path.open('w') as f:
-    yaml.dump(channels, f)
-
-tuners = yaml.load(tuners_path) or []
-tuners.append({
-    'name': 'WA-7600',
-    'types': ['GR', 'BS', 'CS'],
-    'command': 'curl -sfN "http://host.docker.internal:47622/%channel%.ts"',
-    'isDisabled': False,
-})
-with tuners_path.open('w') as f:
-    yaml.dump(tuners, f)
-PY
 
 # 完了
 echo "[ConfigSetup] Setup completed."
