@@ -22,3 +22,15 @@ tuners.append({
 
 yaml.dump(channels, merged / 'channels.yml')
 yaml.dump(tuners, merged / 'tuners.yml')
+
+# KonomiTV が EDCB の ChSet5.txt からチャンネルを拾えるよう、wa7600 が配信して分かったサービスを足す
+# 地上波は既存のチューナーで受けるので足さない
+services_path = Path('./config/Scanned/WA7600/services.yml')
+if services_path.is_file():
+    with Path('./config/Scanned/EDCB/ChSet5.txt').open('a', encoding='utf-8') as chset5:
+        for service in yaml.load(services_path) or []:
+            if service['type'] == 'GR':
+                continue
+            ids = (service['network_id'], service['transport_stream_id'], service['service_id'])
+            # サービス種別 1 (テレビ)、ワンセグでない、EPG 取得の対象外、検索の対象
+            chset5.write('\t'.join(map(str, (service['name'], 'WA-7600', *ids, 1, 0, 0, 1))) + '\r\n')

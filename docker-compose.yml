@@ -39,8 +39,10 @@ services:
       - WA7600_HOST=${WA7600_HOST:-192.168.0.96}
       - WA7600_COOLDOWN=${WA7600_COOLDOWN:-20}
       - WA7600_CREDENTIALS=/app/credentials.env
+      - WA7600_SERVICES=/data/services.yml
     volumes:
       - ./config/WA7600/credentials.env:/app/credentials.env:ro
+      - ./config/Scanned/WA7600:/data
     restart: unless-stopped
     healthcheck:
       test: [CMD, python, -c, "import urllib.request;urllib.request.urlopen('http://127.0.0.1:47622/health')"]

@@ -80,6 +80,8 @@ PYDTCPIP_PRIVATE_KEY=<秘密鍵の hex>
 起動時に `wa7600-scan` が STB のチャンネルを `channels.yml` に足し、`wa7600` が復号した TS を配信します。Mirakurun はそれをチューナーコマンド経由で受け取ります。
 地上波/衛星チューナーと取り合わないよう、STB のチャンネルは Mirakurun 上では種別 `SKY` として登録されます。
 
+KonomiTV (EDCB バックエンド) に BS / CATV のチャンネルを出すため、`wa7600` は配信して分かったサービスを `config/Scanned/WA7600/services.yml` に残し、次の `docker compose up -d` で EDCB の `ChSet5.txt` に足します。Mirakurun のサービススキャンが一巡してから、もう一度 `docker compose up -d` と `docker compose restart edcb` を実行してください。視聴は Mirakurun 経由 (`always_receive_tv_from_mirakurun: true`) で、EDCB からの録画はできません。
+
 制限があります。
 
 - STB は 2 本まで同時に張れますが、繰り返すと不安定です。既定は 1 本 (`WA7600_TUNERS`) です。切断後しばらく次の配信を受け付けないため、`WA7600_COOLDOWN`（既定 20 秒）で間隔を空けています
