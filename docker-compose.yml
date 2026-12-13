@@ -29,6 +29,36 @@ services:
     #   - /dev/px4video7:/dev/px4video7
     # ==================== ↑↑↑↑↑ ここまでユーザー設定 ↑↑↑↑↑ ====================
 
+  wa7600:
+    container_name: WA7600
+    build:
+      context: ./src/WA7600
+    # STB と同じ L2 に載せる必要があるため host ネットワークを使う
+    network_mode: host
+    environment:
+      - WA7600_HOST=${WA7600_HOST:-192.168.0.96}
+    volumes:
+      - ./config/WA7600/credentials.env:/app/credentials.env:ro
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request;urllib.request.urlopen('http://127.0.0.1:47622/health')"]
+      interval: 1m
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  wa7600-scan:
+    container_name: WA7600Scan
+    build:
+      context: ./src/WA7600
+    network_mode: host
+    command: [sh, -c, "python /app/wa7600.py channels > /out/channels.yml || true"]
+    environment:
+      - WA7600_HOST=${WA7600_HOST:-192.168.0.96}
+    volumes:
+      - ./config/Scanned/WA7600:/out
+    restart: "no"
+
   config-setup:
     container_name: ConfigSetup
     build:
@@ -37,6 +67,8 @@ services:
       - ./config:/app/config
     depends_on:
       isdb-scanner:
+        condition: service_completed_successfully
+      wa7600-scan:
         condition: service_completed_successfully
     restart: no
 
@@ -61,6 +93,8 @@ services:
     container_name: Mirakurun
     build:
       context: ./src/Mirakurun
+    extra_hosts:
+      - host.docker.internal:host-gateway
     ports:
       - 40772:40772
     expose:
@@ -80,6 +114,8 @@ services:
         condition: service_completed_successfully
       config-setup:
         condition: service_completed_successfully
+      wa7600:
+        condition: service_healthy
     restart: unless-stopped
     healthcheck:
       test: [CMD, /bin/bash, healthcheck.sh]

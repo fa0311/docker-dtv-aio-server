@@ -20,3 +20,6 @@
 [submodule "src/Mirakurun/Mirakurun"]
 	path = src/Mirakurun/Mirakurun
 	url = https://github.com/fa0311/Mirakurun
+[submodule "src/WA7600/wa7600-dtcp"]
+	path = src/WA7600/wa7600-dtcp
+	url = https://github.com/fa0311/wa7600-dtcp.git

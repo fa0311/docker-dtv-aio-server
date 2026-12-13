@@ -58,6 +58,34 @@ mkdir -p ./config/Mirakurun
 rm -rf ./config/Mirakurun/*
 cp -r ./ConfigSetup/Mirakurun/server.yml ./config/Mirakurun/server.yml
 
+# WA-7600 のチャンネルとチューナーを Mirakurun の設定に足す
+python3 - <<'PY'
+from pathlib import Path
+from ruamel.yaml import YAML
+
+extra = Path('./config/Scanned/WA7600/channels.yml')
+tuners_path = Path('./config/Scanned/Mirakurun/tuners.yml')
+channels_path = Path('./config/Scanned/Mirakurun/channels.yml')
+if not extra.is_file():
+    raise SystemExit
+
+yaml = YAML()
+channels = yaml.load(channels_path) or []
+channels.extend(yaml.load(extra) or [])
+with channels_path.open('w') as f:
+    yaml.dump(channels, f)
+
+tuners = yaml.load(tuners_path) or []
+tuners.append({
+    'name': 'WA-7600',
+    'types': ['GR', 'BS', 'CS'],
+    'command': 'curl -sfN "http://host.docker.internal:47622/%channel%.ts"',
+    'isDisabled': False,
+})
+with tuners_path.open('w') as f:
+    yaml.dump(tuners, f)
+PY
+
 # 完了
 echo "[ConfigSetup] Setup completed."
 touch "$FLAG_FILE"

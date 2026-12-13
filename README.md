@@ -61,6 +61,25 @@ sudo chown -R $UID:$GID .
 `config/.done` ファイルが存在しない場合に、`config/*` が `src/*` からコピーされます。
 一般的に、`src/*` の編集は高度なユーザー向けです。
 
+#### DTCP-IP 対応 STB (HUMAX WA-7600) をチューナーにする
+
+WA-7600 の DTCP-IP 配信を Mirakurun のチューナーとして登録できます。
+Mirakurun が STB と同じ L2 にいる必要があるため、`wa7600` コンテナは host ネットワークで動きます。
+
+1. DTCP-IP の証明書ペアを `config/WA7600/credentials.env` に置きます (`config/` は git 管理外です)。
+
+```dotenv
+PYDTCPIP_CERTIFICATE=<証明書の hex>
+PYDTCPIP_PRIVATE_KEY=<秘密鍵の hex>
+```
+
+2. STB の IP が `192.168.0.96` でない場合は `WA7600_HOST` を設定します。
+
+3. `docker compose up -d --build`
+
+起動時に `wa7600-scan` が STB のチャンネルを `channels.yml` に足し、`wa7600` が復号した TS を配信します。Mirakurun はそれをチューナーコマンド経由で受け取ります。
+詳細は [wa7600-dtcp](https://github.com/fa0311/wa7600-dtcp) を参照してください。
+
 #### NVidia GPU を使用する場合
 
 デフォルトでは Intel GPU 用の設定になっています。NVidia GPU を使用する場合、`docker-compose.yml` を 2 箇所修正してください。
