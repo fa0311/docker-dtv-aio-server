@@ -257,6 +257,18 @@ services:
       mirakurun:
         condition: service_healthy
     restart: unless-stopped
+
+  edcb-exporter:
+    image: ghcr.io/fa0311/edcb-exporter:latest
+    container_name: edcb-exporter
+    ports:
+      - "9112:9112"
+    environment:
+      - EDCB_URL=http://edcb:5510
+    depends_on:
+      edcb:
+        condition: service_healthy
+    restart: unless-stopped
   # ==================== ↑↑↑↑↑ ここまでユーザー設定 ↑↑↑↑↑ ====================
 
 volumes:
