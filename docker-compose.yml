@@ -63,6 +63,23 @@ services:
       - ./config/Scanned/WA7600:/out
     restart: "no"
 
+  wa7600-epg:
+    container_name: WA7600Epg
+    build:
+      context: ./src/WA7600
+    command: [wa7600-dtcp, epg]
+    environment:
+      - WA7600_SERVICES=/data/services.yml
+      - WA7600_EPG_DIR=/edcb/EpgData
+      - WA7600_EDCB_HOST=edcb
+    volumes:
+      - ./config/Scanned/WA7600:/data:ro
+      - edcb-epg-data:/edcb
+    depends_on:
+      edcb:
+        condition: service_healthy
+    restart: unless-stopped
+
   config-setup:
     container_name: ConfigSetup
     build:

@@ -82,11 +82,13 @@ PYDTCPIP_PRIVATE_KEY=<秘密鍵の hex>
 
 KonomiTV (EDCB バックエンド) に BS / CATV のチャンネルを出すため、`wa7600` は配信して分かったサービスを `config/Scanned/WA7600/services.yml` に残し、次の `docker compose up -d` で EDCB の `ChSet5.txt` と衛星用 BonDriver の `ChSet4.txt` に足します。Mirakurun のサービススキャンが一巡してから、もう一度 `docker compose up -d` と `docker compose restart edcb` を実行してください。視聴は Mirakurun 経由 (`always_receive_tv_from_mirakurun: true`) で、EDCB からの録画はできません。
 
+STB は番組表を配信しないので、`wa7600-epg` が J:COM の番組表サイトから BS / CATV の 8 日分を 6 時間おきに取り、EDCB の `EpgData` に書いて読み直させます。
+
 制限があります。
 
 - STB は 2 本まで同時に張れますが、繰り返すと不安定です。既定は 1 本 (`WA7600_TUNERS`) です。切断後しばらく次の配信を受け付けないため、`WA7600_COOLDOWN`（既定 20 秒）で間隔を空けています
 - Mirakurun のサービススキャンのタイムアウトは 20 秒では足りないので、フォーク側で 90 秒に延ばしています
-- ストリームに EIT が含まれないため、EPG（番組表）は空です。視聴とチャンネル指定の受信はできます
+- 番組表は番組名・番組記述・ジャンルだけです。J:COM の番組表サイトに無いサブチャンネルと、STB 経由の地上波には付きません
 
 詳細は [wa7600-dtcp](https://github.com/fa0311/wa7600-dtcp) を参照してください。
 
