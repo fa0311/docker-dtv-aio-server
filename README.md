@@ -73,9 +73,9 @@ PYDTCPIP_CERTIFICATE=<証明書の hex>
 PYDTCPIP_PRIVATE_KEY=<秘密鍵の hex>
 ```
 
-2. STB の IP が `192.168.0.96` でない場合は `WA7600_HOST` を設定します。
+2. `docker compose up -d --build`
 
-3. `docker compose up -d --build`
+STB は UPnP (SSDP) で探すので、IP の指定は要りません。
 
 起動時に `wa7600-scan` が STB のチャンネルを `channels.yml` に足し、`wa7600` が復号した TS を配信します。Mirakurun はそれをチューナーコマンド経由で受け取ります。
 地上波/衛星チューナーと取り合わないよう、STB のチャンネルは Mirakurun 上では種別 `SKY` として登録されます。

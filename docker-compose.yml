@@ -36,7 +36,6 @@ services:
     # STB と同じ L2 に載せる必要があるため host ネットワークを使う
     network_mode: host
     environment:
-      - WA7600_HOST=${WA7600_HOST:-192.168.0.96}
       - WA7600_COOLDOWN=${WA7600_COOLDOWN:-20}
       - WA7600_CREDENTIALS=/app/credentials.env
       - WA7600_SERVICES=/data/services.yml
@@ -57,8 +56,6 @@ services:
       context: ./src/WA7600
     network_mode: host
     command: [sh, -c, "wa7600-dtcp channels > /out/channels.yml || true"]
-    environment:
-      - WA7600_HOST=${WA7600_HOST:-192.168.0.96}
     volumes:
       - ./config/Scanned/WA7600:/out
     restart: "no"
